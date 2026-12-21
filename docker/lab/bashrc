@@ -1,0 +1,54 @@
+# ~/.bashrc del laboratorio del curso de Terraform
+[ -z "$PS1" ] && return
+
+export EDITOR=nano
+export HISTSIZE=5000
+export HISTCONTROL=ignoreboth
+shopt -s histappend checkwinsize
+
+[ -f /usr/share/bash-completion/bash_completion ] && . /usr/share/bash-completion/bash_completion
+complete -C /usr/local/bin/terraform terraform
+complete -C /usr/local/bin/terraform tf
+complete -C /usr/local/bin/tofu tofu
+
+# --- Atajos habituales -----------------------------------------------------
+alias ls='ls --color=auto'
+alias ll='ls -lah --color=auto'
+alias tf='terraform'
+alias tfi='terraform init'
+alias tfp='terraform plan'
+alias tfa='terraform apply'
+alias tfd='terraform destroy'
+alias tfv='terraform validate'
+alias tff='terraform fmt -recursive'
+alias awsl='aws'   # AWS_ENDPOINT_URL ya apunta al emulador Moto
+
+# --- Prompt: carpeta del lab + workspace de Terraform ----------------------
+__tf_ws() {
+  if [ -d .terraform ]; then
+    local ws="default"
+    [ -f .terraform/environment ] && ws="$(cat .terraform/environment)"
+    printf ' \001\033[38;5;141m\002[%s]\001\033[0m\002' "$ws"
+  fi
+}
+__short_pwd() { local p="${PWD/#\/workspace\/labs/labs}"; printf '%s' "${p/#$HOME/~}"; }
+PS1='\[\033[38;5;245m\]lab\[\033[0m\] \[\033[1;38;5;183m\]$(__short_pwd)\[\033[0m\]$(__tf_ws) \[\033[38;5;84m\]❯\[\033[0m\] '
+
+# --- Comando "lab" ----------------------------------------------------------
+# Es una función (no un script) para que "lab go NN" pueda cambiar de carpeta.
+lab() {
+  if [ "$1" = "go" ]; then
+    local dir
+    dir="$(lab-cli path "$2")" || return 1
+    cd "$dir" && echo -e "\e[38;5;245m→ $(__short_pwd)\e[0m" && ls
+  else
+    lab-cli "$@"
+  fi
+}
+
+# --- Bienvenida -------------------------------------------------------------
+if [ -z "$CURSO_MOTD_SHOWN" ]; then
+  export CURSO_MOTD_SHOWN=1
+  echo -e "$(< /etc/motd.curso)"
+  echo
+fi

@@ -1,0 +1,25 @@
+// Tema de resaltado "aubergine": pensado para fondos #161127 y la paleta del curso.
+export const shikiTheme = {
+  name: 'tf-aubergine',
+  type: 'dark',
+  colors: { 'editor.background': '#161127', 'editor.foreground': '#E6E0F5' },
+  tokenColors: [
+    { settings: { foreground: '#E6E0F5' } },
+    { scope: ['comment', 'punctuation.definition.comment'], settings: { foreground: '#857BA3', fontStyle: 'italic' } },
+    { scope: ['string', 'string.quoted', 'string.template', 'string.unquoted.heredoc'], settings: { foreground: '#9FE3BD' } },
+    { scope: ['punctuation.definition.string', 'punctuation.section.interpolation', 'punctuation.definition.template-expression', 'keyword.other.interpolation'], settings: { foreground: '#6FD3A0' } },
+    { scope: ['constant.numeric', 'constant.language', 'constant.language.boolean', 'constant.language.null', 'support.constant'], settings: { foreground: '#F4BC7A' } },
+    { scope: ['keyword', 'keyword.control', 'storage', 'storage.type', 'keyword.other'], settings: { foreground: '#C8AEFF' } },
+    { scope: ['keyword.operator', 'keyword.operator.assignment'], settings: { foreground: '#A79FC0' } },
+    { scope: ['entity.name.type', 'entity.name.tag', 'support.class', 'entity.name.label', 'storage.type.class'], settings: { foreground: '#B79CFF', fontStyle: 'bold' } },
+    { scope: ['entity.name.function', 'support.function', 'support.function.builtin', 'meta.function-call', 'entity.name.function.builtin'], settings: { foreground: '#80C8FF' } },
+    { scope: ['variable.other.readwrite', 'variable.other', 'variable'], settings: { foreground: '#E6E0F5' } },
+    { scope: ['variable.declaration', 'variable.other.member', 'meta.property-name', 'support.type.property-name', 'entity.other.attribute-name', 'variable.other.property', 'variable.parameter'], settings: { foreground: '#FFC7A3' } },
+    { scope: ['variable.language', 'support.variable', 'variable.other.enummember'], settings: { foreground: '#F4BC7A' } },
+    { scope: ['punctuation', 'meta.brace', 'punctuation.section', 'punctuation.separator'], settings: { foreground: '#A79FC0' } },
+    { scope: ['markup.inserted', 'meta.diff.header.to-file', 'punctuation.definition.inserted'], settings: { foreground: '#3CCB8F' } },
+    { scope: ['markup.deleted', 'meta.diff.header.from-file', 'punctuation.definition.deleted'], settings: { foreground: '#FF7A63' } },
+    { scope: ['markup.changed', 'punctuation.definition.changed'], settings: { foreground: '#E5B04A' } },
+    { scope: ['entity.name.section', 'markup.heading'], settings: { foreground: '#C8AEFF', fontStyle: 'bold' } },
+  ],
+};

@@ -1,0 +1,8 @@
+**/node_modules
+web/dist
+labs
+**/.terraform
+**/*.tfstate
+**/*.tfstate.*
+**/*.tfplan
+.git

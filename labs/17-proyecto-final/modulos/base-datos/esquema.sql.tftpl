@@ -1,0 +1,15 @@
+-- Generado por Terraform con templatefile().
+CREATE TABLE configuracion (
+  clave text PRIMARY KEY,
+  valor text NOT NULL
+);
+
+INSERT INTO configuracion (clave, valor) VALUES
+  ('entorno', '${entorno}'),
+  ('gestionado_por', 'terraform');
+
+CREATE TABLE visitas (
+  id         bigserial PRIMARY KEY,
+  replica    text NOT NULL,
+  creada_en  timestamptz NOT NULL DEFAULT now()
+);

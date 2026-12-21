@@ -1,0 +1,15 @@
+
+\e[38;5;141m  ┌──────────────────────────────────────────────────────────┐
+  │\e[0m  \e[1mTerraform · de cero a héroe\e[0m  —  laboratorio             \e[38;5;141m│
+  └──────────────────────────────────────────────────────────┘\e[0m
+
+  \e[38;5;84m+\e[0m terraform, tofu, tflint, trivy, terraform-docs, aws, docker
+  \e[38;5;84m+\e[0m AWS simulado (Moto)   →  http://moto:5000
+  \e[38;5;84m+\e[0m Tus laboratorios      →  /workspace/labs  (carpeta ./labs del host)
+
+  \e[38;5;245mComandos útiles\e[0m
+    \e[1mlab list\e[0m         lista los laboratorios
+    \e[1mlab go 04\e[0m        entra en el laboratorio 04
+    \e[1mlab check\e[0m        comprueba Docker y el AWS simulado
+    \e[1mlab clean 04\e[0m     borra estado y caché del laboratorio 04
+    \e[1mlab aws-reset\e[0m    vacía todos los recursos del AWS simulado

@@ -1,0 +1,7 @@
+# Excepciones de Trivy para este laboratorio, con su motivo.
+# AWS-0089: sin logs de acceso; se centralizan con CloudTrail a nivel de cuenta.
+AWS-0089
+# AWS-0090: sin versionado; los artefactos se pueden regenerar desde el código.
+AWS-0090
+# AWS-0132: cifrado con la clave gestionada por AWS; los datos no son sensibles.
+AWS-0132

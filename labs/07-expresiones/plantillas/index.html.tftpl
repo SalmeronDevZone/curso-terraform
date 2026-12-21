@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>${titulo}</title>
+  <style>
+    body { font-family: system-ui; margin: 0; min-height: 100vh; background: #161127; color: #e6e0f5; display: grid; place-items: center; }
+    main { width: min(640px, 90vw); }
+    li { padding: .6rem 0; border-bottom: 1px solid #2b2343; }
+    small { color: #8e85ab; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>${titulo}</h1>
+    <p>${resumen}</p>
+    <ul>
+%{ for nombre, s in servicios ~}
+      <li><strong>${nombre}</strong> · ${s.descripcion} <small>puerto ${s.puerto} · equipo ${s.equipo}</small></li>
+%{ endfor ~}
+    </ul>
+    <p><a href="/estado.json" style="color:#a58bff">estado.json</a></p>
+  </main>
+</body>
+</html>

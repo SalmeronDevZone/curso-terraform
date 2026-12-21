@@ -1,0 +1,34 @@
+{
+  "title": "Terraform · de cero a héroe",
+  "description": "Curso práctico y completo de Terraform en español: teoría explicada a fondo y laboratorios ejecutables en Docker, sin cuenta en la nube.",
+  "lead": "Dieciocho módulos con teoría explicada a fondo y laboratorios que se ejecutan de verdad: contenedores Docker y un AWS simulado, sin cuenta en la nube ni tarjeta de crédito.",
+  "terraformVersion": "1.17",
+  "stages": [
+    {
+      "id": "fundamentos",
+      "title": "Fundamentos",
+      "summary": "Qué problema resuelve la infraestructura como código, cómo piensa Terraform y cómo se escribe HCL."
+    },
+    {
+      "id": "nucleo",
+      "title": "El núcleo de Terraform",
+      "summary": "Providers, recursos, variables, expresiones y meta-argumentos: las piezas con las que se construye todo lo demás."
+    },
+    {
+      "id": "estado",
+      "title": "Estado y organización",
+      "summary": "El estado, su almacenamiento remoto y cómo organizar el código en módulos y entornos."
+    },
+    {
+      "id": "profesional",
+      "title": "Terraform profesional",
+      "summary": "Importar y refactorizar sin romper nada, asegurar la calidad con tests y trabajar en equipo con CI/CD."
+    },
+    {
+      "id": "heroe",
+      "title": "Héroe",
+      "summary": "Un proyecto completo que integra todo el curso, de la red a los tests."
+    }
+  ],
+  "annexes": ["chuleta", "errores", "glosario", "certificacion"]
+}

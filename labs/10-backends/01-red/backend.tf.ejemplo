@@ -1,0 +1,7 @@
+# Renombra este archivo a backend.tf y ejecuta:
+#   terraform init -backend-config=../backend.hcl -migrate-state
+terraform {
+  backend "s3" {
+    key = "red/terraform.tfstate"
+  }
+}

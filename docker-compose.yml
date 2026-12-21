@@ -1,0 +1,62 @@
+# ---------------------------------------------------------------------------
+#  Curso de Terraform · de cero a héroe
+#
+#  docker compose up -d --build     → arranca el curso
+#  http://localhost:8080            → teoría + terminal del laboratorio
+#  docker compose down              → lo detiene (tus labs quedan en ./labs)
+# ---------------------------------------------------------------------------
+name: curso-terraform
+
+services:
+  # Web del curso: teoría, quizzes, progreso y proxy hacia la terminal.
+  web:
+    build:
+      context: .
+      dockerfile: docker/web/Dockerfile
+    image: curso-terraform/web:latest
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      - lab
+    restart: unless-stopped
+
+  # Laboratorio: Terraform y herramientas, con una terminal web (ttyd).
+  lab:
+    build:
+      context: docker/lab
+    image: curso-terraform/lab:latest
+    hostname: lab
+    working_dir: /workspace/labs
+    environment:
+      # Credenciales falsas: solo sirven para el emulador Moto.
+      AWS_ACCESS_KEY_ID: test
+      AWS_SECRET_ACCESS_KEY: test
+      AWS_REGION: us-east-1
+      AWS_DEFAULT_REGION: us-east-1
+      AWS_ENDPOINT_URL: http://moto:5000
+      TF_PLUGIN_CACHE_DIR: /root/.terraform.d/plugin-cache
+      CHECKPOINT_DISABLE: "1"
+    volumes:
+      # Tus laboratorios: edítalos desde tu editor favorito en el host.
+      - ./labs:/workspace/labs
+      # Caché de providers compartida entre laboratorios (descarga una sola vez).
+      - tf-plugin-cache:/root/.terraform.d/plugin-cache
+      # Acceso al Docker del host para los labs con el provider de Docker.
+      - /var/run/docker.sock:/var/run/docker.sock
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "127.0.0.1:7681:7681"
+    depends_on:
+      - moto
+    restart: unless-stopped
+
+  # AWS simulado (Moto): S3, DynamoDB, IAM, SQS, SNS, VPC… sin cuenta ni coste.
+  moto:
+    image: motoserver/moto:5.2.7
+    ports:
+      - "127.0.0.1:5050:5000"
+    restart: unless-stopped
+
+volumes:
+  tf-plugin-cache:

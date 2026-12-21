@@ -1,0 +1,21 @@
+# Generador de la web
+web/node_modules/
+web/dist/
+
+# Restos de los laboratorios
+labs/**/.terraform/
+labs/**/.terraform.lock.hcl
+labs/**/*.tfstate
+labs/**/*.tfstate.*
+labs/**/terraform.tfstate.d/
+labs/**/tfplan
+labs/**/*.tfplan
+labs/**/plan.json
+labs/**/plan.txt
+labs/**/terraform.log
+labs/**/despliegues.log
+labs/**/generado.tf
+labs/**/contenedor.tf
+labs/**/clave.pem
+labs/**/grafo.svg
+labs/**/crash.log

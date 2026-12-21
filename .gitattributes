@@ -1,0 +1,8 @@
+# Finales de línea LF en todo el texto: los scripts, el Makefile y la configuración
+# se ejecutan dentro de contenedores Linux aunque clones el repositorio en Windows.
+* text=auto eol=lf
+
+*.png   binary
+*.jpg   binary
+*.ico   binary
+*.woff2 binary

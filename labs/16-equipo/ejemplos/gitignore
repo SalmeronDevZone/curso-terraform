@@ -1,0 +1,31 @@
+# .gitignore recomendado para un repositorio de Terraform (renómbralo a .gitignore).
+
+# Directorio de trabajo: proveedores y módulos descargados por init
+.terraform/
+
+# Estado local y sus copias: nunca en Git (usa un backend remoto)
+*.tfstate
+*.tfstate.*
+
+# Planes guardados: pueden contener valores sensibles
+*.tfplan
+tfplan
+
+# Registros de fallos
+crash.log
+crash.*.log
+
+# Archivos de sobrescritura locales
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+
+# Configuración local de la CLI (puede tener tokens)
+.terraformrc
+terraform.rc
+
+# Variables con secretos. Los .tfvars sin secretos sí suelen versionarse.
+*.secret.tfvars
+
+# OJO: .terraform.lock.hcl SÍ se versiona.

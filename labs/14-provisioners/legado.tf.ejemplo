@@ -1,0 +1,12 @@
+# Código antiguo, de la época anterior a terraform_data (Terraform < 1.4).
+# Reto del módulo 14: cópialo como legado.tf, aplícalo y migra a terraform_data
+# sin que el provisioner se vuelva a ejecutar.
+resource "null_resource" "aviso" {
+  triggers = {
+    servidor = docker_container.servidor.id
+  }
+
+  provisioner "local-exec" {
+    command = "echo \"$(date +%T)  aviso enviado\" >> despliegues.log"
+  }
+}
